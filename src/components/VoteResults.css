@@ -1,32 +1,36 @@
-/* Vote Results Styles
-   Because democracy deserves good presentation */
+/* Vote Results Styles - Clean and Modern */
 
 .vote-results {
   background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-  border-radius: 12px;
-  padding: 2rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-  color: white;
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-white);
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .vote-results-header {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: var(--spacing-xl);
 }
 
 .vote-results-header h2 {
-  font-size: 2rem;
+  font-size: var(--font-size-2xl);
   font-weight: 700;
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 var(--spacing-sm) 0;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  letter-spacing: -0.01em;
 }
 
 .vote-results-header .subtitle {
-  font-size: 1.1rem;
+  font-size: var(--font-size-base);
   opacity: 0.9;
-  margin: 0 0 1.5rem 0;
+  margin: 0 0 var(--spacing-lg) 0;
   font-style: italic;
+  font-weight: 400;
 }
 
 .total-votes-badge {
@@ -34,61 +38,63 @@
   flex-direction: column;
   align-items: center;
   background: rgba(255, 255, 255, 0.2);
-  padding: 1.5rem 2.5rem;
-  border-radius: 12px;
+  padding: var(--spacing-lg) var(--spacing-xl);
+  border-radius: var(--radius-lg);
   border: 2px solid rgba(255, 255, 255, 0.3);
   backdrop-filter: blur(10px);
 }
 
 .total-number {
-  font-size: 3rem;
+  font-size: var(--font-size-4xl);
   font-weight: 700;
   line-height: 1;
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--spacing-sm);
 }
 
 .total-label {
-  font-size: 1rem;
+  font-size: var(--font-size-base);
   opacity: 0.9;
   text-transform: uppercase;
   letter-spacing: 1px;
+  font-weight: 500;
 }
 
 .stance-breakdown {
-  margin-bottom: 2rem;
+  margin-bottom: var(--spacing-xl);
 }
 
 .stance-breakdown h3 {
-  font-size: 1.5rem;
+  font-size: var(--font-size-xl);
   font-weight: 600;
-  margin: 0 0 1.5rem 0;
+  margin: 0 0 var(--spacing-lg) 0;
   text-align: center;
 }
 
 .stance-list {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--spacing-md);
 }
 
 .stance-item {
   background: rgba(255, 255, 255, 0.1);
-  padding: 1.25rem;
-  border-radius: 8px;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-md);
   border: 2px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
 }
 
 .stance-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--spacing-md);
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--spacing-sm);
 }
 
 .stance-name {
-  font-size: 1.1rem;
+  font-size: var(--font-size-base);
   font-weight: 600;
   font-style: italic;
   flex: 1;
@@ -96,64 +102,73 @@
 }
 
 .stance-count {
-  font-size: 0.95rem;
+  font-size: var(--font-size-sm);
   opacity: 0.9;
   white-space: nowrap;
+  font-weight: 500;
 }
 
 .stance-bar-container {
   width: 100%;
-  height: 8px;
+  height: 10px;
   background: rgba(255, 255, 255, 0.2);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
 }
 
 .stance-bar {
   height: 100%;
-  background: linear-gradient(90deg, #ffc658 0%, #ff7300 100%);
+  background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-accent-dark) 100%);
   transition: width 0.5s ease;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .no-votes {
   text-align: center;
-  padding: 2rem;
+  padding: var(--spacing-xl);
   opacity: 0.8;
   font-style: italic;
+  font-size: var(--font-size-base);
 }
 
 .recent-votes {
-  margin-top: 2rem;
+  margin-top: var(--spacing-xl);
 }
 
 .recent-votes h3 {
-  font-size: 1.5rem;
+  font-size: var(--font-size-xl);
   font-weight: 600;
-  margin: 0 0 1.5rem 0;
+  margin: 0 0 var(--spacing-lg) 0;
   text-align: center;
 }
 
 .votes-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1rem;
+  gap: var(--spacing-md);
 }
 
 .vote-item {
   background: rgba(255, 255, 255, 0.1);
-  padding: 1rem;
-  border-radius: 8px;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
   border: 2px solid rgba(255, 255, 255, 0.2);
   display: flex;
-  gap: 1rem;
+  gap: var(--spacing-md);
   align-items: flex-start;
+  backdrop-filter: blur(10px);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.vote-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .vote-number {
-  font-size: 1.5rem;
+  font-size: var(--font-size-xl);
   font-weight: 700;
-  color: #ffc658;
+  color: var(--color-accent);
   line-height: 1;
   min-width: 40px;
 }
@@ -163,33 +178,35 @@
 }
 
 .vote-stance {
-  font-size: 1rem;
+  font-size: var(--font-size-base);
   font-weight: 600;
   font-style: italic;
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--spacing-sm);
   line-height: 1.4;
 }
 
 .vote-time {
-  font-size: 0.85rem;
+  font-size: var(--font-size-xs);
   opacity: 0.7;
 }
 
 .more-votes {
   text-align: center;
-  margin-top: 1rem;
+  margin-top: var(--spacing-md);
   opacity: 0.8;
   font-style: italic;
+  font-size: var(--font-size-sm);
 }
 
 .error-message {
   background: rgba(255, 0, 0, 0.2);
   border: 2px solid rgba(255, 0, 0, 0.5);
   color: #ffcccc;
-  padding: 1rem;
-  border-radius: 8px;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
   text-align: center;
   font-weight: 500;
+  font-size: var(--font-size-base);
 }
 
 .loading-container {
@@ -197,18 +214,18 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 3rem;
-  color: white;
+  padding: var(--spacing-2xl);
+  color: var(--color-white);
 }
 
 .loading-spinner {
-  border: 4px solid rgba(255, 255, 255, 0.3);
-  border-top: 4px solid white;
+  border: 4px solid rgba(255, 255, 255, 0.2);
+  border-top: 4px solid var(--color-white);
   border-radius: 50%;
   width: 50px;
   height: 50px;
   animation: spin 1s linear infinite;
-  margin-bottom: 20px;
+  margin-bottom: var(--spacing-lg);
 }
 
 @keyframes spin {
@@ -219,11 +236,11 @@
 /* Responsive */
 @media (max-width: 768px) {
   .vote-results {
-    padding: 1.5rem;
+    padding: var(--spacing-lg);
   }
 
   .vote-results-header h2 {
-    font-size: 1.5rem;
+    font-size: var(--font-size-xl);
   }
 
   .votes-list {
@@ -234,5 +251,8 @@
     flex-direction: column;
     align-items: flex-start;
   }
-}
 
+  .total-number {
+    font-size: var(--font-size-3xl);
+  }
+}

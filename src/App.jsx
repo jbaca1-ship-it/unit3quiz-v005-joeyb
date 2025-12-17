@@ -572,6 +572,32 @@ function App() {
         <p>Warehouse Sales Records: {warehouseSegmentation[0]?.count.toLocaleString() || 0} | 
            Non-Warehouse Records: {warehouseSegmentation[1]?.count.toLocaleString() || 0}</p>
       </div>
+
+      {/* Footer */}
+      <footer className="app-footer">
+        <div className="footer-content">
+          <div className="footer-links">
+            <a 
+              href="https://catalog.data.gov/dataset/warehouse-and-retail-sales" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="footer-link"
+            >
+              <span className="footer-link-icon">📊</span>
+              <span>Source data: Warehouse and Retail Sales Dataset</span>
+            </a>
+            <a 
+              href="https://github.com/jbaca1-ship-it/unit3quiz-v005-joeyb" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="footer-link"
+            >
+              <span className="footer-link-icon">🔗</span>
+              <span>GitHub Repository</span>
+            </a>
+          </div>
+        </div>
+      </footer>
     </div>
   )
 }

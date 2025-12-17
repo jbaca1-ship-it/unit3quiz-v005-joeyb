@@ -1,33 +1,35 @@
-/* Auth Component Styles
-   Because even authentication needs style */
+/* Auth Component Styles - Clean and Modern */
 
 .auth-container {
   background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-  border-radius: 12px;
-  padding: 2rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-  color: white;
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-white);
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .auth-box {
-  max-width: 400px;
-  margin: 0 auto;
   text-align: center;
 }
 
 .auth-box h2 {
-  font-size: 1.8rem;
+  font-size: var(--font-size-2xl);
   font-weight: 700;
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 var(--spacing-sm) 0;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  letter-spacing: -0.01em;
 }
 
 .auth-subtitle {
-  font-size: 1rem;
+  font-size: var(--font-size-base);
   opacity: 0.9;
-  margin: 0 0 2rem 0;
+  margin: 0 0 var(--spacing-xl) 0;
   font-style: italic;
+  font-weight: 400;
 }
 
 .auth-form {
@@ -35,26 +37,28 @@
 }
 
 .auth-form .form-group {
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--spacing-lg);
 }
 
 .auth-form label {
   display: block;
   font-weight: 600;
-  margin-bottom: 0.5rem;
-  font-size: 1rem;
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--font-size-base);
+  color: var(--color-white);
 }
 
 .auth-form input {
   width: 100%;
-  padding: 0.75rem;
-  font-size: 1rem;
+  padding: var(--spacing-md);
+  font-size: var(--font-size-base);
   border: 2px solid rgba(255, 255, 255, 0.2);
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.1);
-  color: white;
-  transition: all 0.2s;
+  color: var(--color-white);
+  transition: all var(--transition-base);
   box-sizing: border-box;
+  font-family: var(--font-family);
 }
 
 .auth-form input::placeholder {
@@ -65,6 +69,7 @@
   outline: none;
   border-color: rgba(255, 255, 255, 0.5);
   background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
 }
 
 .auth-form input:disabled {
@@ -76,48 +81,58 @@
   background: rgba(255, 0, 0, 0.2);
   border: 2px solid rgba(255, 0, 0, 0.5);
   color: #ffcccc;
-  padding: 1rem;
-  border-radius: 8px;
-  margin-bottom: 1rem;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-md);
   font-weight: 500;
   text-align: center;
-  font-size: 0.95rem;
+  font-size: var(--font-size-sm);
 }
 
 .auth-button {
   width: 100%;
-  padding: 1rem;
-  font-size: 1.1rem;
+  padding: var(--spacing-md);
+  font-size: var(--font-size-lg);
   font-weight: 700;
-  background: linear-gradient(135deg, #ffc658 0%, #ff7300 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-accent) 0%,
+    var(--color-accent-dark) 100%
+  );
   color: #1a1a1a;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   cursor: pointer;
-  transition: all 0.3s;
+  transition: all var(--transition-base);
   text-transform: uppercase;
   letter-spacing: 1px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-  margin-bottom: 1rem;
+  box-shadow: var(--shadow-md);
+  margin-bottom: var(--spacing-md);
+  font-family: var(--font-family);
 }
 
 .auth-button:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--shadow-lg);
 }
 
 .auth-button:active:not(:disabled) {
   transform: translateY(0);
 }
 
+.auth-button:focus:not(:disabled) {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
 .auth-button:disabled {
-  opacity: 0.5;
+  opacity: 0.6;
   cursor: not-allowed;
   background: #666;
 }
 
 .auth-toggle {
-  margin-top: 1rem;
+  margin-top: var(--spacing-md);
 }
 
 .toggle-button {
@@ -126,13 +141,14 @@
   color: rgba(255, 255, 255, 0.8);
   cursor: pointer;
   text-decoration: underline;
-  font-size: 0.95rem;
-  padding: 0.5rem;
-  transition: color 0.2s;
+  font-size: var(--font-size-sm);
+  padding: var(--spacing-sm);
+  transition: color var(--transition-base);
+  font-family: var(--font-family);
 }
 
 .toggle-button:hover:not(:disabled) {
-  color: white;
+  color: var(--color-white);
 }
 
 .toggle-button:disabled {
@@ -140,3 +156,18 @@
   cursor: not-allowed;
 }
 
+.toggle-button:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 768px) {
+  .auth-container {
+    padding: var(--spacing-lg);
+  }
+
+  .auth-box h2 {
+    font-size: var(--font-size-xl);
+  }
+}
