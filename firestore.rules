@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Votes collection - users can read all votes (transparency!) but only write their own
+    // Because democracy should be transparent (and we're preventing double-voting)
+    match /votes/{userId} {
+      // Authenticated users can read any vote (transparency is key)
+      allow read: if request.auth != null;
+      
+      // Users can create/update their own vote document
+      // But only if they're writing to their own UID
+      allow create: if request.auth != null 
+                    && request.auth.uid == userId
+                    && request.resource.data.uid == userId
+                    && request.resource.data.acknowledgedAbsurdity == true;
+      
+      // Prevent updates (once you vote, you can't change it - democracy is final)
+      allow update: if false;
+      
+      // No deletes (votes are permanent, like your beliefs)
+      allow delete: if false;
+    }
+    
+    // Deny all other access (because we're paranoid)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+

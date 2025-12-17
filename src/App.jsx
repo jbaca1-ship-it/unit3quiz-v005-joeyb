@@ -16,6 +16,12 @@ import {
   Pie,
   Cell
 } from 'recharts'
+import { useAuth } from './hooks/useAuth'
+import { useVoteStatus } from './hooks/useVoteStatus'
+import Auth from './components/Auth'
+import VoterRegistration from './components/VoterRegistration'
+import ThankYouMessage from './components/ThankYouMessage'
+import VoteResults from './components/VoteResults'
 import './App.css'
 
 const COLORS = ['#8884d8', '#82ca9d', '#ffc658', '#ff7300', '#0088fe', '#00c49f', '#ffbb28', '#ff8042']
@@ -48,12 +54,25 @@ const SupplierTooltip = ({ active, payload, label }) => {
 };
 
 function App() {
+  // Authentication and vote status (the important stuff)
+  const { user, loading: authLoading, logout } = useAuth()
+  const { hasVoted, loading: voteLoading, voteData } = useVoteStatus(user)
+  const [recentlySubmittedVote, setRecentlySubmittedVote] = useState(null)
+
+  // Dashboard data (the charts)
   const [data, setData] = useState([])
   const [loading, setLoading] = useState(true)
   const [filters, setFilters] = useState({
     supplier: 'All',
     warehouse: 'All' // All, Has Warehouse Sales, No Warehouse Sales
   })
+
+  // Handle vote submission (optimistically update UI)
+  const handleVoteSubmitted = (voteData) => {
+    // Store the vote data immediately for display
+    setRecentlySubmittedVote(voteData)
+    // The useVoteStatus hook will catch up eventually, but we show success immediately
+  }
 
   // Load and parse CSV
   useEffect(() => {
@@ -267,7 +286,37 @@ function App() {
       <header className="app-header">
         <h1>Warehouse & Retail Sales Dashboard</h1>
         <p className="subtitle">Segmented by Supplier and Warehouse</p>
+        {/* Logout button for authenticated users */}
+        {user && (
+          <div className="user-info">
+            <span>Logged in as: {user.email}</span>
+            <button onClick={logout} className="logout-button">
+              Logout
+            </button>
+          </div>
+        )}
       </header>
+
+      {/* Voter Registration Section - The Main Event */}
+      {authLoading || (voteLoading && user) ? (
+        <div className="loading-container">
+          <div className="loading-spinner"></div>
+          <p>Verifying your existence...</p>
+        </div>
+      ) : !user ? (
+        <Auth />
+      ) : hasVoted || recentlySubmittedVote ? (
+        <ThankYouMessage voteData={recentlySubmittedVote || voteData} />
+      ) : (
+        <VoterRegistration 
+          user={user} 
+          hasVoted={hasVoted}
+          onVoteSubmitted={handleVoteSubmitted}
+        />
+      )}
+
+      {/* Vote Results - Show everyone's votes (transparency!) */}
+      {user && <VoteResults />}
 
       <div className="filters-panel">
         <h2>Segment Data</h2>
